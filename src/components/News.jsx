@@ -2,12 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Instagram, X } from "lucide-react";
 import { SectionTitle } from "./Shared";
 import { school } from "../data/content";
-import { news } from "../data/news";
+import { news as fallbackNews } from "../data/news";
+import { fetchSanityNews } from "../lib/sanity";
 
 export default function News() {
+  const [items, setItems] = useState(fallbackNews);
   const [active, setActive] = useState(null);
   const dialog = useRef(null);
   const opener = useRef(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchSanityNews(controller.signal)
+      .then((remoteNews) => {
+        if (remoteNews) setItems(remoteNews);
+      })
+      .catch((error) => {
+        if (error?.name !== "AbortError") {
+          console.warn("Usando notícias locais:", error);
+        }
+      });
+    return () => controller.abort();
+  }, []);
   useEffect(() => {
     if (!active) return;
     const element = dialog.current;
@@ -41,7 +57,7 @@ export default function News() {
           </a>
         </div>
         <div className="news-grid">
-          {news.map((item) => (
+          {items.map((item) => (
             <article className="news-card" key={item.id} data-reveal>
               <div className={`news-image news-${item.color}`}>
                 <img
@@ -49,7 +65,7 @@ export default function News() {
                   width="517"
                   height="687"
                   loading="lazy"
-                  alt={item.images[0].alt}
+                  alt={item.images?.[0]?.alt || item.event}
                 />
                 <span>{item.event}</span>
               </div>
