@@ -32,7 +32,7 @@ export async function fetchSanityNews(signal) {
   if (!PROJECT_ID) return null;
 
   const endpoint =
-    `https://${PROJECT_ID}.api.cdn.sanity.io/v${API_VERSION}/data/query/${encodeURIComponent(DATASET)}` +
+    `https://${PROJECT_ID}.apicdn.sanity.io/v${API_VERSION}/data/query/${encodeURIComponent(DATASET)}` +
     `?query=${encodeURIComponent(NEWS_QUERY)}`;
 
   const response = await fetch(endpoint, { signal });
