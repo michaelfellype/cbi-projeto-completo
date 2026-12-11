@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Partners from "./components/Partners";
 import Differentials from "./components/Differentials";
 import Education from "./components/Education";
 import FullTime from "./components/FullTime";
@@ -26,6 +27,7 @@ export default function App() {
       <main id="conteudo" tabIndex="-1">
         <Hero />
         <About />
+        <Partners />
         <Differentials />
         <Education />
         <FullTime />

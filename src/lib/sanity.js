@@ -35,6 +35,13 @@ const STRUCTURE_QUERY = `*[_type == "structurePhoto"] | order(coalesce(order, 99
   "alt": image.alt
 }`;
 
+const TESTIMONIALS_QUERY = `*[_type == "testimonial"] | order(coalesce(order, 99) asc, _createdAt desc)[0...6] {
+  "id": _id,
+  name,
+  segment,
+  quote
+}`;
+
 export function isSanityConfigured() {
   return Boolean(PROJECT_ID);
 }
@@ -126,6 +133,23 @@ export async function fetchStructureGallery(signal) {
       src: withImageParams(item.src, 1000),
       fullSrc: withImageParams(item.src, 1400),
       alt: item.alt || item.title,
+    }));
+
+  return normalized.length > 0 ? normalized : null;
+}
+
+export async function fetchTestimonials(signal) {
+  const result = await querySanity(TESTIMONIALS_QUERY, signal);
+  const rows = Array.isArray(result) ? result : [];
+
+  const normalized = rows
+    .filter((item) => item?.name && item?.quote)
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      segment: item.segment || "Família CBI",
+      quote: item.quote,
+      verified: true,
     }));
 
   return normalized.length > 0 ? normalized : null;

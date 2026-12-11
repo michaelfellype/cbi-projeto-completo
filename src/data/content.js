@@ -22,10 +22,11 @@ export const visitLink = whatsapp(
 export const navigation = [
   ["inicio", "Início"],
   ["quem-somos", "Quem Somos"],
-  ["diferenciais", "Diferenciais"],
   ["ensino", "Ensino"],
   ["integral", "Integral"],
+  ["estrutura", "Estrutura"],
   ["noticias", "Notícias"],
+  ["duvidas", "Dúvidas"],
   ["contato", "Contato"],
 ];
 
