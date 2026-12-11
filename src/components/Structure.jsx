@@ -96,7 +96,7 @@ export default function Structure() {
           >
             Espaços feitos para <em>aprender e viver bem.</em>
           </SectionTitle>
-          <Button href={visitLink} variant="outline">
+          <Button href={visitLink} variant="navy">
             Agendar visita presencial
           </Button>
         </div>

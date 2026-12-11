@@ -20,7 +20,7 @@ export default function Faq() {
             href={whatsapp(
               "Olá! Vi as dúvidas frequentes no site e gostaria de mais informações.",
             )}
-            variant="outline"
+            variant="navy"
           >
             Tirar outra dúvida no WhatsApp
           </Button>
