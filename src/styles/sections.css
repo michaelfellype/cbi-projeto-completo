@@ -1842,3 +1842,64 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Lista de documentação digital (Matrícula 2027) */
+.docs-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding-bottom: 20px;
+}
+.docs-group {
+  background: var(--ice);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.docs-group h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.docs-group ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.schedule-docs {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.schedule-docs summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+  list-style: none;
+}
+.schedule-docs summary::-webkit-details-marker {
+  display: none;
+}
+.schedule-docs .docs-groups {
+  margin-top: 14px;
+  padding-bottom: 0;
+}
+.schedule-docs .docs-group {
+  background: white;
+}
+@media (max-width: 640px) {
+  .docs-groups {
+    grid-template-columns: 1fr;
+  }
+}

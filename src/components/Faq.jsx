@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { Button, SectionTitle } from "./Shared";
-import { faqItems } from "../data/faq";
+import { enrollmentDocs, faqItems } from "../data/faq";
 import { whatsapp } from "../data/content";
 
 export default function Faq() {
@@ -38,6 +38,20 @@ export default function Faq() {
                 <ChevronDown size={20} className="faq-chevron" aria-hidden="true" />
               </summary>
               <p>{item.answer}</p>
+              {item.showDocs && (
+                <div className="docs-groups">
+                  {enrollmentDocs.groups.map((group) => (
+                    <div className="docs-group" key={group.heading}>
+                      <h4>{group.heading}</h4>
+                      <ul>
+                        {group.items.map((doc) => (
+                          <li key={doc}>{doc}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
             </details>
           ))}
         </div>

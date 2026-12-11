@@ -1,3 +1,31 @@
+export const enrollmentDocs = {
+  title: "Documentação Digital — Matrícula 2027",
+  groups: [
+    {
+      heading: "Pais e Resp. Financeiros",
+      items: [
+        "CPF e RG",
+        "E-mail dos Pais e do Resp. Financeiro",
+        "Comprovante de Residência atualizado",
+        "Assinatura do Contrato Digital",
+      ],
+    },
+    {
+      heading: "Do Aluno",
+      items: [
+        "Certidão de Nascimento",
+        "RG e CPF",
+        "1 Foto Digital",
+        "Declaração e Carteira de Vacina",
+        "Guia de Transferência (a partir do 1º Ano)",
+        "Histórico Escolar Original",
+        "Declaração Financeira da Escola Anterior",
+        "Laudo Médico (em caso de aluno Atípico ou Neuroatípico)",
+      ],
+    },
+  ],
+};
+
 export const faqItems = [
   {
     id: "series-atendidas",
@@ -21,7 +49,7 @@ export const faqItems = [
     id: "material-didatico",
     question: "Como funciona o material didático e o acompanhamento escolar?",
     answer:
-      "Trabalhamos com proposta pedagógica estruturada e acompanhamento contínuo dos educadores, valorizando leitura, projetos práticos, raciocínio e formação humana.",
+      "Trabalhamos com proposta pedagógica estruturada pelo sistema Geekie One e acompanhamento contínuo dos educadores, valorizando leitura, projetos práticos, raciocínio e formação humana.",
   },
   {
     id: "alimentacao-integral",
@@ -31,8 +59,9 @@ export const faqItems = [
   },
   {
     id: "documentos-matricula",
-    question: "Quais documentos são necessários para realizar a matrícula?",
+    question: "Quais documentos são necessários para a matrícula 2027?",
     answer:
-      "Para agilizar o atendimento, nossa secretaria orienta a lista exata conforme a série desejada. Ao enviar o pré-agendamento pelo WhatsApp, já encaminhamos todas as informações de matrícula e valores.",
+      "A matrícula utiliza documentação digital. Confira os itens necessários abaixo:",
+    showDocs: true,
   },
 ];

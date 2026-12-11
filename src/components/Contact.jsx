@@ -6,9 +6,11 @@ import {
   Instagram,
   ArrowUpRight,
   Send,
+  FileText,
 } from "lucide-react";
 import { Button, SectionTitle } from "./Shared";
 import { school, visitLink, whatsapp } from "../data/content";
+import { enrollmentDocs } from "../data/faq";
 
 export default function Contact() {
   const query = encodeURIComponent(school.mapQuery);
@@ -132,6 +134,24 @@ export default function Contact() {
               <Send size={18} aria-hidden="true" />
             </button>
           </form>
+          <details className="schedule-docs">
+            <summary>
+              <FileText size={17} aria-hidden="true" />
+              <span>Ver {enrollmentDocs.title.toLowerCase()}</span>
+            </summary>
+            <div className="docs-groups">
+              {enrollmentDocs.groups.map((group) => (
+                <div className="docs-group" key={group.heading}>
+                  <h4>{group.heading}</h4>
+                  <ul>
+                    {group.items.map((doc) => (
+                      <li key={doc}>{doc}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
 
         <div className="contact-grid">
