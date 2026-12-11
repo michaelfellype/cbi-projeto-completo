@@ -7,7 +7,8 @@ export const school = {
   address: "Av. Camapuã, 552-564 — Nova Cidade, Manaus - AM, 69097-454",
   hours: "Segunda a sexta, das 07h às 17h",
   instagram: "https://www.instagram.com/colegiobatistainovacao/",
-  mapQuery: "X2CQ+MC Nova Cidade, Manaus - AM",
+  mapQuery:
+    "Colégio Batista Inovação, Av. Camapuã, 552-564 - Nova Cidade, Manaus - AM",
 };
 
 export const whatsapp = (

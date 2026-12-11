@@ -207,7 +207,7 @@ export default function Contact() {
                 <ArrowUpRight size={21} aria-hidden="true" />
               </a>
             </div>
-            <p>X2CQ+MC Nova Cidade, Manaus — AM</p>
+            <p>Av. Camapuã, 552-564 — Nova Cidade, Manaus - AM, 69097-454</p>
           </div>
         </div>
       </div>
