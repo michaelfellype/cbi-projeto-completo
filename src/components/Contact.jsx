@@ -185,7 +185,7 @@ export default function Contact() {
           </div>
           <div className="map-card">
             <iframe
-              title="Mapa da região da Av. Camapuã, Novo Aleixo, Manaus"
+              title="Mapa do Colégio Batista Inovação — Av. Camapuã, 552-564, Nova Cidade, Manaus"
               src={`https://www.google.com/maps?q=${query}&output=embed`}
               width="600"
               height="450"
@@ -196,20 +196,18 @@ export default function Contact() {
             <div>
               <span>
                 <MapPin size={20} aria-hidden="true" />
-                <strong>Av. Camapuã • Manaus</strong>
+                <strong>Av. Camapuã, 552-564 • Nova Cidade</strong>
               </span>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${query}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Abrir localização da Av. Camapuã no Google Maps"
+                aria-label="Abrir localização do Colégio Batista Inovação no Google Maps"
               >
                 <ArrowUpRight size={21} aria-hidden="true" />
               </a>
             </div>
-            <p>
-              Localização da região. Confirme o ponto de chegada com a equipe.
-            </p>
+            <p>X2CQ+MC Nova Cidade, Manaus — AM</p>
           </div>
         </div>
       </div>

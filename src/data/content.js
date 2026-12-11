@@ -1,17 +1,18 @@
 export const school = {
   name: "Colégio Batista Inovação",
   slogan: "Educando com Propósito de Vida",
-  phone: "(92) 99475-4591",
-  phoneDigits: "5592994754591",
-  address: "Av. Camapuã, Novo Aleixo — Manaus, AM",
+  phone: "(92) 99145-4508",
+  phoneDigits: "5592991454508",
+  whatsappDigits: "559291454508",
+  address: "Av. Camapuã, 552-564 — Nova Cidade, Manaus - AM, 69097-454",
   hours: "Segunda a sexta, das 07h às 17h",
   instagram: "https://www.instagram.com/colegiobatistainovacao/",
-  mapQuery: "Av. Camapuã, Novo Aleixo, Manaus, AM",
+  mapQuery: "X2CQ+MC Nova Cidade, Manaus - AM",
 };
 
 export const whatsapp = (
   message = "Olá, gostaria de informações sobre matrículas",
-) => `https://wa.me/${school.phoneDigits}?text=${encodeURIComponent(message)}`;
+) => `https://wa.me/${school.whatsappDigits}?text=${encodeURIComponent(message)}`;
 
 export const visitLink = whatsapp(
   "Olá, gostaria de agendar uma visita ao Colégio Batista Inovação.",
