@@ -18,6 +18,23 @@ const NEWS_QUERY = `*[_type == "eventPost"] | order(coalesce(publishedAt, _creat
   }
 }`;
 
+const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"] | order(_updatedAt desc)[0] {
+  admissionsBadge,
+  heroCaptionTitle,
+  heroCaptionHighlight,
+  "heroCoverUrl": heroCover.asset->url,
+  "heroCoverAlt": heroCover.alt
+}`;
+
+const STRUCTURE_QUERY = `*[_type == "structurePhoto"] | order(coalesce(order, 99) asc, _createdAt desc)[0...8] {
+  "id": _id,
+  title,
+  category,
+  description,
+  "src": image.asset->url,
+  "alt": image.alt
+}`;
+
 export function isSanityConfigured() {
   return Boolean(PROJECT_ID);
 }
@@ -28,12 +45,12 @@ function withImageParams(url, width) {
   return `${url}${separator}w=${width}&auto=format&q=82`;
 }
 
-export async function fetchSanityNews(signal) {
+async function querySanity(query, signal) {
   if (!PROJECT_ID) return null;
 
   const endpoint =
     `https://${PROJECT_ID}.apicdn.sanity.io/v${API_VERSION}/data/query/${encodeURIComponent(DATASET)}` +
-    `?query=${encodeURIComponent(NEWS_QUERY)}`;
+    `?query=${encodeURIComponent(query)}`;
 
   const response = await fetch(endpoint, { signal });
   if (!response.ok) {
@@ -41,7 +58,12 @@ export async function fetchSanityNews(signal) {
   }
 
   const payload = await response.json();
-  const rows = Array.isArray(payload?.result) ? payload.result : [];
+  return payload?.result ?? null;
+}
+
+export async function fetchSanityNews(signal) {
+  const result = await querySanity(NEWS_QUERY, signal);
+  const rows = Array.isArray(result) ? result : [];
 
   const normalized = rows
     .filter((item) => item?.title && item?.event && item?.cover)
@@ -71,6 +93,40 @@ export async function fetchSanityNews(signal) {
             : [{ src: cover, alt: item.event }],
       };
     });
+
+  return normalized.length > 0 ? normalized : null;
+}
+
+export async function fetchSiteSettings(signal) {
+  const result = await querySanity(SITE_SETTINGS_QUERY, signal);
+  if (!result) return null;
+
+  return {
+    admissionsBadge: result.admissionsBadge?.trim() || null,
+    heroCaptionTitle: result.heroCaptionTitle?.trim() || null,
+    heroCaptionHighlight: result.heroCaptionHighlight?.trim() || null,
+    heroCoverUrl: result.heroCoverUrl
+      ? withImageParams(result.heroCoverUrl, 1000)
+      : null,
+    heroCoverAlt: result.heroCoverAlt?.trim() || null,
+  };
+}
+
+export async function fetchStructureGallery(signal) {
+  const result = await querySanity(STRUCTURE_QUERY, signal);
+  const rows = Array.isArray(result) ? result : [];
+
+  const normalized = rows
+    .filter((item) => item?.title && item?.src)
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      category: item.category || "Ambiente escolar",
+      description: item.description || "",
+      src: withImageParams(item.src, 1000),
+      fullSrc: withImageParams(item.src, 1400),
+      alt: item.alt || item.title,
+    }));
 
   return normalized.length > 0 ? normalized : null;
 }

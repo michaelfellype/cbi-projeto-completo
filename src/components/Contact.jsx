@@ -1,9 +1,37 @@
-import { MapPin, Clock3, Phone, Instagram, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import {
+  MapPin,
+  Clock3,
+  Phone,
+  Instagram,
+  ArrowUpRight,
+  Send,
+} from "lucide-react";
 import { Button, SectionTitle } from "./Shared";
 import { school, visitLink, whatsapp } from "../data/content";
 
 export default function Contact() {
   const query = encodeURIComponent(school.mapQuery);
+  const [parentName, setParentName] = useState("");
+  const [grade, setGrade] = useState("1º Período (Ed. Infantil)");
+  const [modality, setModality] = useState("Parcial");
+  const [shift, setShift] = useState("Manhã (07h às 11h30)");
+
+  const handleScheduleSubmit = (event) => {
+    event.preventDefault();
+    const cleanName = parentName.trim();
+    if (!cleanName) return;
+
+    const message = [
+      `Olá! Me chamo *${cleanName}* e gostaria de agendar uma visita / saber sobre matrícula no Colégio Batista Inovação.`,
+      `• Série de interesse: ${grade}`,
+      `• Modalidade: ${modality}`,
+      `• Melhor turno para visita: ${shift}`,
+    ].join("\n");
+
+    window.open(whatsapp(message), "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section id="contato" className="section contact-section" tabIndex="-1">
       <div className="container">
@@ -26,6 +54,86 @@ export default function Contact() {
             ✳
           </span>
         </div>
+
+        <div className="schedule-card" data-reveal>
+          <div className="schedule-copy">
+            <span className="eyebrow">Pré-agendamento rápido</span>
+            <h3>Agende sua visita em 30 segundos</h3>
+            <p>
+              Preencha os dados abaixo e já abrimos seu WhatsApp com a mensagem
+              pronta para nossa secretaria confirmar o horário.
+            </p>
+          </div>
+          <form className="schedule-form" onSubmit={handleScheduleSubmit}>
+            <label className="schedule-field">
+              <span>Nome do responsável</span>
+              <input
+                type="text"
+                name="parentName"
+                placeholder="Ex.: Maria Oliveira"
+                value={parentName}
+                onChange={(event) => setParentName(event.target.value)}
+                required
+              />
+            </label>
+            <label className="schedule-field">
+              <span>Turma / Série de interesse</span>
+              <select
+                name="grade"
+                value={grade}
+                onChange={(event) => setGrade(event.target.value)}
+              >
+                <option value="1º Período (Ed. Infantil)">
+                  1º Período (Ed. Infantil)
+                </option>
+                <option value="2º Período (Ed. Infantil)">
+                  2º Período (Ed. Infantil)
+                </option>
+                <option value="1º ao 5º Ano (Fundamental)">
+                  1º ao 5º Ano (Fundamental)
+                </option>
+                <option value="6º Ano (Fundamental)">
+                  6º Ano (Fundamental)
+                </option>
+              </select>
+            </label>
+            <label className="schedule-field">
+              <span>Modalidade</span>
+              <select
+                name="modality"
+                value={modality}
+                onChange={(event) => setModality(event.target.value)}
+              >
+                <option value="Parcial">Parcial</option>
+                <option value="Semi-integral">Semi-integral</option>
+                <option value="Integral">Integral</option>
+                <option value="Ainda quero orientação">
+                  Ainda quero orientação
+                </option>
+              </select>
+            </label>
+            <label className="schedule-field">
+              <span>Melhor turno para visita</span>
+              <select
+                name="shift"
+                value={shift}
+                onChange={(event) => setShift(event.target.value)}
+              >
+                <option value="Manhã (07h às 11h30)">
+                  Manhã (07h às 11h30)
+                </option>
+                <option value="Tarde (13h30 às 17h)">
+                  Tarde (13h30 às 17h)
+                </option>
+              </select>
+            </label>
+            <button type="submit" className="button button-primary schedule-submit">
+              <span>Enviar no WhatsApp</span>
+              <Send size={18} aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+
         <div className="contact-grid">
           <div className="contact-copy">
             <SectionTitle eyebrow="Vamos conversar?">

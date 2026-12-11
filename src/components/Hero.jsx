@@ -1,8 +1,44 @@
+import { useEffect, useState } from "react";
 import { ArrowDown, Heart, Sparkles } from "lucide-react";
 import { Button } from "./Shared";
 import { images, visitLink } from "../data/content";
+import { fetchSiteSettings } from "../lib/sanity";
+
+const DEFAULT_HERO = {
+  admissionsBadge: "Matrículas abertas",
+  heroCaptionTitle: "Aqui, cada descoberta",
+  heroCaptionHighlight: "faz parte de uma grande história.",
+  heroCoverUrl: images.community,
+  heroCoverAlt: "Estudantes e educadora do CBI reunidos na Feira da Inovação",
+};
 
 export default function Hero() {
+  const [heroData, setHeroData] = useState(DEFAULT_HERO);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchSiteSettings(controller.signal)
+      .then((settings) => {
+        if (!settings) return;
+        setHeroData({
+          admissionsBadge:
+            settings.admissionsBadge || DEFAULT_HERO.admissionsBadge,
+          heroCaptionTitle:
+            settings.heroCaptionTitle || DEFAULT_HERO.heroCaptionTitle,
+          heroCaptionHighlight:
+            settings.heroCaptionHighlight || DEFAULT_HERO.heroCaptionHighlight,
+          heroCoverUrl: settings.heroCoverUrl || DEFAULT_HERO.heroCoverUrl,
+          heroCoverAlt: settings.heroCoverAlt || DEFAULT_HERO.heroCoverAlt,
+        });
+      })
+      .catch((error) => {
+        if (error?.name !== "AbortError") {
+          console.warn("Usando configurações locais da capa:", error);
+        }
+      });
+    return () => controller.abort();
+  }, []);
+
   return (
     <section
       id="inicio"
@@ -13,7 +49,7 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <span className="admissions-badge">
-            <Sparkles size={15} aria-hidden="true" /> Matrículas abertas
+            <Sparkles size={15} aria-hidden="true" /> {heroData.admissionsBadge}
           </span>
           <h1 id="hero-title">
             Um mundo de
@@ -50,11 +86,11 @@ export default function Hero() {
           <figure className="hero-photo">
             <div className="photo-window">
               <img
-                src={images.community}
+                src={heroData.heroCoverUrl}
                 width="533"
                 height="694"
                 fetchPriority="high"
-                alt="Estudantes e educadora do CBI reunidos na Feira da Inovação"
+                alt={heroData.heroCoverAlt}
               />
             </div>
             <figcaption>
@@ -62,8 +98,8 @@ export default function Hero() {
                 <Heart size={23} aria-hidden="true" />
               </span>
               <span>
-                Aqui, cada descoberta
-                <strong>faz parte de uma grande história.</strong>
+                {heroData.heroCaptionTitle}
+                <strong>{heroData.heroCaptionHighlight}</strong>
               </span>
             </figcaption>
           </figure>
